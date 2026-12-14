@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostChain — Private Messaging</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">G</div><div><strong>GhostChain</strong><span>PRIVATE CHAT</span></div></div>
+    <div class="top-right"><span class="secure-dot"></span><span>Private chat demo</span><span class="top-pill">DEMO</span></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">A QUIETER, MORE PRIVATE WAY TO CHAT</p><h1>A simple chat between two devices.</h1>
+      <p class="sub">Connect two devices and send messages. Your message is locked on your device before it is sent.</p></div>
+      <div class="privacy-note"><span class="shield">◇</span><div><b>Messages are locked</b><small>Only a device with the matching passphrase can unlock them.</small></div></div>
+    </section>
+
+    <section class="setup card">
+      <div class="section-heading"><div><h2>Connect your devices</h2><p>Enter the same chat name and passphrase on both devices.</p></div><span class="step">01 / CONNECT</span></div>
+      <div class="settings-grid">
+        <label>CHAT NAME<input id="room" value="ghostchain-demo" autocomplete="off"></label>
+        <label>SHARED PASSPHRASE<input id="passphrase" type="password" placeholder="Enter the same passphrase on both devices"></label>
+        <label>DELETE MESSAGES AFTER<select id="ttl"><option value="0">No automatic expiry</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="3600">1 hour</option></select></label>
+        <label class="device-select">THIS DEVICE<select id="device"><option value="A">My Device</option><option value="B">Other Device</option></select></label>
+      </div>
+      <div class="setup-bottom"><p id="connectionHint">Choose which device this browser represents, then connect.</p><button id="connectBtn" class="primary">Connect <span>→</span></button></div>
+    </section>
+
+    <section class="chat-card card">
+      <div class="chat-head"><div><div class="section-heading compact"><div><h2>Your conversation</h2><p>Messages appear here when the other device is connected.</p></div></div></div><div id="status" class="status"><i></i> Not connected</div></div>
+      <div class="chat-meta"><span class="lock">▣</span> Your message is locked before it travels through the demo relay. <span class="room-label" id="roomLabel">ROOM: —</span></div>
+      <div class="route-panel" aria-live="polite">
+        <div class="route-title"><span class="route-icon">↗</span><div><b>Your message takes a short relay route</b><small>A visual simulation: three stops before it reaches the other device.</small></div><span id="routeState" class="route-state">READY</span></div>
+        <div class="route-steps">
+          <div class="route-step" id="hop1"><span>1</span><b>Entry</b><small>First stop</small></div><i></i>
+          <div class="route-step" id="hop2"><span>2</span><b>Middle</b><small>Second stop</small></div><i></i>
+          <div class="route-step" id="hop3"><span>3</span><b>Exit</b><small>Final stop</small></div>
+        </div>
+        <p class="route-disclaimer">This is a learning simulation, not a real Tor network or a promise of anonymity.</p>
+      </div>
+      <div id="messages" class="messages">
+        <div class="empty-state"><div class="empty-icon">✳</div><b>Your chat starts here</b><p>Connect both devices with the same chat name and passphrase. Then say hello.</p></div>
+      </div>
+      <div class="composer-wrap">
+        <div class="composer-tools"><label class="check"><input type="checkbox" id="readOnce"> Show once</label><span id="cryptoLabel">Messages are locked on this device</span></div>
+        <form id="sendForm" class="composer"><textarea id="messageInput" rows="1" placeholder="Write a message…" disabled></textarea><button id="sendBtn" class="send" disabled aria-label="Send message">↑</button></form>
+        <p class="footnote">Demo only: don't send passwords or sensitive information. Someone can still take a screenshot.</p>
+      </div>
+    </section>
+    <footer><span>GHOSTCHAIN <b>·</b> BLOCKCHAIN-SECURED PRIVATE CHAT</span><span>Learning demo <b>·</b> Not for production use</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
